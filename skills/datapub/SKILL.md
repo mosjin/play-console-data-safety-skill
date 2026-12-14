@@ -325,6 +325,35 @@ draft"这个菜单项——因为菜单弹出会在accessibility树里插入新�
    同一类响应式布局重复渲染问题），`offsetParent !== null`过滤出可见的
    那一个，`length !== 1`时先别点，返回数量自己排查，不要盲猜点第一个。
 
+## 替代驱动：无 CDP 时用桌面自动化（windows-mcp / computer use）跑全流程
+
+2026-12-14 实测（GoldenPen 补报崩溃收集）：不用 CDP、不用 agent-browser，
+仅用桌面自动化（截图 + 坐标点击 + 键盘；Windows 上为 windows-mcp 的
+Screenshot/Click/Type/Shortcut/Scroll）可以完整跑完 Data safety 五步
+问卷并真实持久化。适用场景：用户不允许 CDP、agent-browser 不可用、
+目标浏览器没开调试端口、或要直接操作用户当前那个已登录的浏览器窗口。
+
+打法要点：
+
+1. **新版 Console 侧栏导航地图**（2025 后 UI）：Data safety 在
+   "Monitor and improve" → "Policy and programs" → "App content" →
+   "Actioned" 标签 → "Data safety" 行 "Manage"。商店列表在
+   "Grow users" → "Store presence" → "Store listings"。送审在侧栏
+   "Publishing overview"。直接敲 URL 容易被重定向到首页，UI 导航更稳。
+2. **区域截图省 token**：每次只截相关矩形（如侧栏、分类区、对话框），
+   屏幕坐标 = 区域左上角偏移 + 图内坐标。别每次全屏截图读全量 UI 树。
+3. **手风琴照老规矩**：Data types 分类一次只展开一个，展开→截图确认
+   →勾选→截图确认→换下一个（同陷阱3）。
+4. **原生 checkbox/单选按坐标点即可稳定生效**——不像 CDP aria-ref
+   点击会静默失败（陷阱4），桌面点击就是真实用户事件。点完截图核验
+   勾选态再继续。
+5. **个别模态框按钮坐标点击可能无响应**（实测 "Go to overview" 连点
+   两次不动）：按 Escape 关闭弹窗，然后手动导航到目标页（如直接点侧栏
+   Publishing overview），不要在同一个按钮上死磕。
+6. **持久化核验与驱动方式无关**，照本 skill 顶部"陷阱0"规程：填完→
+   强制刷新（F5）→重新走回目标步骤→展开分类看真实 checked 状态，
+   不信 "Change saved" 提示和计数器文案。
+
 ## 相关
 
 - [`play-console-signin-skill`](https://github.com/mosjin/play-console-signin-skill)（signinpub）——
