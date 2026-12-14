@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 (2026-12-14)
+
+- **新增"替代驱动"章节**：无 CDP 时用桌面自动化（windows-mcp / computer
+  use，截图+坐标点击+键盘）跑完 Data safety 五步问卷——GoldenPen 补报
+  崩溃收集（Crash logs + Diagnostics）全流程实测通过。含新版 Console
+  侧栏导航地图、区域截图省 token、原生 checkbox 坐标点稳定生效、
+  模态框按钮失灵按 Escape 改手动导航、持久化核验与驱动方式无关。
+
 ## 1.2.0 (2026-09-16)
 
 - **血泪教训新增（陷阱0）**：Data types步骤实测发生过真实数据丢失——
